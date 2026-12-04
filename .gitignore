@@ -1,0 +1,8 @@
+bin/
+obj/
+.tools/
+.playwright-mcp/
+ThiThuBackEnd/
+*.user
+.vs/
+.idea/
