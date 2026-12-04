@@ -1,0 +1,6 @@
+@GAM106.Api_HostAddress = http://localhost:5083
+
+GET {{GAM106.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
