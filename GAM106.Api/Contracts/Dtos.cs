@@ -1,6 +1,5 @@
 namespace GAM106.Api.Contracts;
 public sealed record LoginRequest(string Identifier, string Password);
-public sealed record TokenResponse(string Token, string Role);
 public sealed record ProfileResponse(string Identifier, string Name, string Role);
 public sealed record ChangePasswordRequest(string CurrentPassword, string NewPassword);
 public sealed record ClassRequest(string ClassCode, string Name);

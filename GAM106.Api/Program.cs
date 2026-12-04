@@ -5,6 +5,7 @@ using GAM106.Api.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,8 +15,9 @@ builder.Services.AddDbContext<AppDbContext>(o => { if (builder.Environment.IsEnv
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o => { o.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme { Name = "Authorization", Type = SecuritySchemeType.Http, Scheme = "bearer", BearerFormat = "JWT", In = ParameterLocation.Header }); o.AddSecurityRequirement(new OpenApiSecurityRequirement { [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] = Array.Empty<string>() }); });
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o => { o.TokenValidationParameters = new TokenValidationParameters { ValidateIssuer = true, ValidIssuer = "GAM106", ValidateAudience = true, ValidAudience = "GAM106", ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)), ValidateLifetime = true, ClockSkew = TimeSpan.FromSeconds(30), RoleClaimType = ClaimTypes.Role, NameClaimType = ClaimTypes.NameIdentifier }; });
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o => { o.TokenValidationParameters = new TokenValidationParameters { ValidateIssuer = true, ValidIssuer = "GAM106", ValidateAudience = true, ValidAudience = "GAM106", ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)), ValidateLifetime = true, ClockSkew = TimeSpan.FromSeconds(30), RoleClaimType = ClaimTypes.Role, NameClaimType = ClaimTypes.NameIdentifier }; o.Events = new JwtBearerEvents { OnMessageReceived = context => { if (string.IsNullOrEmpty(context.Token)) context.Token = context.HttpContext.RequestServices.GetRequiredService<IMemoryCache>().Get<string>("GAM106.Session:" + context.Request.Cookies["GAM106.Auth"]); return Task.CompletedTask; } }; });
 builder.Services.AddAuthorization();
+builder.Services.AddMemoryCache();
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {

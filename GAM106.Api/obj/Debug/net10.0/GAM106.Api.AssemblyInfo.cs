@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GAM106.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ea59dfdeadad7d206381746d853ede02ac44eae")]
 [assembly: System.Reflection.AssemblyProductAttribute("GAM106.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GAM106.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
